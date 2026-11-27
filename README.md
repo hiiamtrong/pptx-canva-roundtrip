@@ -48,6 +48,21 @@ cp -r /tmp/pptx-canva-roundtrip/skills/pptx-canva-roundtrip ~/.claude/skills/
 
 Companion skill: [`pptx` from anthropics/skills](https://github.com/anthropics/skills/tree/main/skills/pptx) for creating, editing, validating and rendering `.pptx`. This skill's Canva checks assume it for authoring and rendering.
 
+## Skills to install alongside
+
+This skill converts and measures. It does not build decks or author motion, so it pairs with other skills. Install one deck builder, not several: their descriptions all match "slides" and "deck", so Claude may pick the wrong one.
+
+| Skill | Role | Install | Status |
+| --- | --- | --- | --- |
+| [`pptx` in anthropics/skills](https://github.com/anthropics/skills/tree/main/skills/pptx) | **Required.** Create, edit, validate and render `.pptx`. | `/plugin marketplace add anthropics/skills`, then `/plugin install document-skills@anthropic-agent-skills` | Apache 2.0. Marketplace name and skill list read from its `marketplace.json`, install not run here. |
+| [Canva connector](https://claude.com/marketplace/connectors/canva) | **Required** for the Canva side: find designs, export, import from a URL. | Add it in Claude under Connectors | Official Canva connector. Not configured where this was written. |
+| [`animated-native-pptx` in wmzspace/claude-motion-skills](https://github.com/wmzspace/claude-motion-skills) | Optional. Writes transitions and entrance animations into `.pptx` XML. Use it **after** the last Canva export, because Canva drops motion. | `/plugin marketplace add wmzspace/claude-motion-skills`, then `/plugin install tweenkit@claude-motion-skills` | MIT, 2 stars. README read, not run. It says it cannot play the slideshow itself, so open the result in PowerPoint to check. |
+| [`claude-powerpoint-skill`](https://github.com/PeterKalmstrom/claude-powerpoint-skill) | Optional. Guidance on when animation helps (`reference/ANIMATION.md`), and a Windows mode that drives desktop PowerPoint. | `/plugin marketplace add PeterKalmstrom/claude-powerpoint-skill`, then `/plugin install building-powerpoint-decks@kalmstrom` | MIT, 6 stars. Install command taken from a search summary of its README, not run. |
+
+This plugin does not declare them as plugin dependencies. They live in other marketplaces, and a dependency on a third-party repository would make this plugin fail to load when that repository changes.
+
+In the Claude app, upload each skill's ZIP separately, as for this one.
+
 ## Going into Canva needs a manual upload, unless you approve hosting
 
 Canva's MCP tool `import-design-from-url` only accepts a **public HTTPS URL** and explicitly does not take local, private or agent-generated files. So the skill's default is: you upload the file in Canva and paste back the design link. The MCP route is used only when you approve putting that specific file on a public URL, and the skill removes it afterwards.

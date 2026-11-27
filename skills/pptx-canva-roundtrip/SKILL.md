@@ -64,6 +64,17 @@ Needs: the `pptx` skill (anthropics/skills) for creating, editing, validating an
 
 Canva's help pages return HTTP 403 to automated fetches, so most rows come from search snippets. "Unknown" rows are answered by running `lint` then `diff` on a real deck, not by guessing.
 
+## Companion skills
+
+This skill does not build decks or author motion. If a step needs one of these and it is not installed, tell the user which to install instead of improvising.
+
+- `pptx` (anthropics/skills, plugin `document-skills@anthropic-agent-skills`): required for creating, editing, validating and rendering `.pptx`.
+- Canva connector: required for any Canva call.
+- `animated-native-pptx` (wmzspace/claude-motion-skills, `tweenkit@claude-motion-skills`): optional, writes transitions and animations into `.pptx`. Use it only after the last Canva export.
+- `claude-powerpoint-skill` (`building-powerpoint-decks@kalmstrom`): optional, guidance on when animation helps.
+
+The last two are small third-party repositories that were read but not run. Review their scripts before use. Use one deck-building skill, not several.
+
 ## Known gaps
 
 - The Canva MCP calls above follow canva.dev tool documentation (read 2026-11-27) and were not run: no Canva connector was configured where this skill was written. Confirm each tool's parameters from the live tool schema before the first call.

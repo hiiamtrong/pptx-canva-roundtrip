@@ -1,6 +1,6 @@
 {
   "name": "pptx-canva-roundtrip",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Move decks between PowerPoint (.pptx) and Canva in both directions, then measure what was lost.",
   "author": {
     "name": "hiiamtrong",
