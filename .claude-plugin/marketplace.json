@@ -1,0 +1,17 @@
+{
+  "name": "pptx-canva-roundtrip-skills",
+  "description": "Personal Claude Code skills by hiiamtrong",
+  "owner": {
+    "name": "hiiamtrong",
+    "url": "https://github.com/hiiamtrong"
+  },
+  "plugins": [
+    {
+      "name": "pptx-canva-roundtrip",
+      "source": "./",
+      "description": "Move decks between PowerPoint and Canva in both directions, then measure what was lost.",
+      "strict": false,
+      "skills": ["./skills/pptx-canva-roundtrip"]
+    }
+  ]
+}

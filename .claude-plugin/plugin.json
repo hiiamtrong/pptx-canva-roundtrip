@@ -1,0 +1,13 @@
+{
+  "name": "pptx-canva-roundtrip",
+  "version": "1.0.0",
+  "description": "Move decks between PowerPoint (.pptx) and Canva in both directions, then measure what was lost.",
+  "author": {
+    "name": "hiiamtrong",
+    "url": "https://github.com/hiiamtrong"
+  },
+  "homepage": "https://github.com/hiiamtrong/pptx-canva-roundtrip",
+  "repository": "https://github.com/hiiamtrong/pptx-canva-roundtrip",
+  "license": "MIT",
+  "keywords": ["pptx", "powerpoint", "canva", "slides", "presentation", "round-trip"]
+}
