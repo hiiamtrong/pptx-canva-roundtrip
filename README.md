@@ -25,12 +25,18 @@ python3 -I scripts/pptx_compat.py diff original.pptx exported-from-canva.pptx
 
 ### Claude app (claude.ai and desktop)
 
-1. Download [`dist/pptx-canva-roundtrip.zip`](dist/pptx-canva-roundtrip.zip).
+1. Download [`pptx-canva-roundtrip.zip`](https://github.com/hiiamtrong/pptx-canva-roundtrip/releases/latest/download/pptx-canva-roundtrip.zip) from the latest release.
 2. Turn on **Settings, Capabilities, Code execution and file creation**.
 3. Open **Settings, Skills** (or **[Customize, Skills](https://claude.ai/customize/skills)**) and upload the ZIP.
 4. Enable the skill if it arrives switched off.
 
 The ZIP holds the skill folder at its root, which is what the app expects. Custom skills are personal to your account.
+
+### Claude app, as a plugin (Plugins page)
+
+Open **Plugins**, then **Add**, **Add marketplace**, **Add from a repository**, and enter `hiiamtrong/pptx-canva-roundtrip`. The search box on that page only filters plugins already listed, so typing the repository name there finds nothing.
+
+Do not use **Add, Upload plugin** with the release ZIP. That ZIP is the skill-upload format and has no `.claude-plugin/plugin.json`.
 
 ### Claude Code, as a plugin
 
@@ -92,6 +98,16 @@ Canva's help pages return HTTP 403 to automated fetches, so most rows come from 
 - `diff` compares the **set** of words per slide, picture counts, per-slide feature flags and fonts. It does not compare layout, colour, word order or duplicates. Always compare rendered images too.
 - The checker reads `.pptx` XML with `xml.etree.ElementTree`. Run it on files you trust or files you exported yourself.
 - Rendering and PDF conversion need LibreOffice and `pdftoppm`, which are available in Claude Code but may not be in the Claude app sandbox.
+
+## Releasing
+
+The release ZIP is built from the skill folder, with the folder itself at the ZIP root:
+
+```bash
+cd skills && zip -r ../pptx-canva-roundtrip.zip pptx-canva-roundtrip -x '*__pycache__*' -x '*.pyc'
+```
+
+Bump `version` in `.claude-plugin/plugin.json` for every content change, or installed copies will not update.
 
 ## License
 
